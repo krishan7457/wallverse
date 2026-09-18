@@ -1,0 +1,117 @@
+/* 1. Global Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif, system-ui;
+}
+
+body {
+    background-color: #0f0f15; /* Deep dark blue-black background */
+    color: #e2e8f0;
+    padding: 30px 15px;
+}
+
+/* 2. Header and Buttons */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #8a8f98;
+    margin-bottom: 25px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.nav-btn {
+    background-color: #1e1e28;
+    color: #a0aec0;
+    border: 1px solid #2d2d3d;
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background-color: #6366f1; /* Neon Purple/Blue accent */
+    color: #fff;
+    border-color: #6366f1;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+}
+
+/* 3. The Grid Layout */
+.gallery {
+    display: grid;
+    /* CSS Grid Magic: Automatically fits as many cards per row as screen width allows */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* 4. Wallpaper Display Cards */
+.card {
+    background-color: #1e1e28;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #2d2d3d;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Forces images and videos to fit nicely inside the card borders */
+.card img, .card video {
+    width: 100%;
+    height: 450px;
+    object-fit: cover; 
+    background-color: #0b0b0f;
+}
+
+.card-info {
+    padding: 20px;
+    text-align: center;
+    margin-top: auto;
+}
+
+.card-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.download-btn {
+    display: block;
+    background-color: #22c55e; /* Green download button */
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+.download-btn:hover {
+    background-color: #16a34a;
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Live & Static Wallpapers</title>
+    <!-- This links your HTML structure to your styling sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🖼️ Wallpaper Haven</h1>
+        <p>Download premium static and live wallpapers 100% free.</p>
+        
+        <!-- Filter Buttons: Clicking these tells JavaScript what to display -->
+        <nav>
+            <button class="nav-btn active" onclick="filterWallpapers('all')">All</button>
+            <button class="nav-btn" onclick="filterWallpapers('static')">Static</button>
+            <button class="nav-btn" onclick="filterWallpapers('live')">Live Video</button>
+        </nav>
+    </header>
+
+    <!-- JavaScript will dynamically inject the wallpapers right inside this main tag -->
+    <main class="gallery" id="gallery"></main>
+
+    <!-- This links your logic file -->
+    <script src="script.js"></script>
+</body>
+</html>
