@@ -6,102 +6,179 @@
     <title>Wallpaper Haven - 4K Live & Static Wallpapers</title>
     <style>
         :root {
-            --bg: #0f1117;
-            --card: #181b24;
-            --header: #141720;
+            --bg: #090b10;
+            --card: #131722;
+            --header: rgba(19, 23, 34, 0.85);
             --accent: #00cec9;
-            --text: #f1f2f6;
-            --muted: #a4b0be;
-            --border: #262a36;
+            --accent-glow: rgba(0, 206, 201, 0.35);
+            --purple: #6c5ce7;
+            --text: #f5f6fa;
+            --muted: #9aa5b4;
+            --border: #23293a;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-        body { background: var(--bg); color: var(--text); line-height: 1.5; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; }
+
+        /* Glassmorphism Sticky Header */
         header {
-            background: var(--header); border-bottom: 1px solid var(--border); padding: 14px 24px;
-            position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap;
-            align-items: center; justify-content: space-between; gap: 12px;
+            background: var(--header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
         }
-        .logo { font-size: 22px; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-        .logo span { color: var(--accent); }
-        .search-box { flex: 1; max-width: 420px; display: flex; }
+        .logo {
+            font-size: 22px; font-weight: 800; color: #fff; text-decoration: none;
+            display: flex; align-items: center; gap: 8px; letter-spacing: -0.5px;
+        }
+        .logo span {
+            background: linear-gradient(90deg, #00cec9, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Search Bar */
+        .search-box { flex: 1; max-width: 440px; position: relative; }
         .search-box input {
-            width: 100%; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
-            background: #0b0d12; color: #fff; font-size: 14px; outline: none;
+            width: 100%; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+            background: #0c0f17; color: #fff; font-size: 14px; outline: none; transition: 0.25s;
         }
-        .search-box input:focus { border-color: var(--accent); }
+        .search-box input:focus { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+
+        /* Type Filter Pills */
         .type-filters { display: flex; gap: 8px; flex-wrap: wrap; }
         .nav-btn {
             background: var(--card); color: var(--muted); border: 1px solid var(--border);
-            padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+            padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.25s;
         }
-        .nav-btn.active, .nav-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+        .nav-btn.active, .nav-btn:hover {
+            background: linear-gradient(135deg, #00cec9, #0984e3); color: #000; border-color: transparent;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        /* Category Strip */
         .category-bar {
-            background: #12151e; border-bottom: 1px solid var(--border);
-            padding: 10px 24px; display: flex; gap: 10px; overflow-x: auto; white-space: nowrap;
+            background: #0d1018; border-bottom: 1px solid var(--border);
+            padding: 12px 24px; display: flex; gap: 10px; overflow-x: auto; white-space: nowrap;
         }
+        .category-bar::-webkit-scrollbar { height: 4px; }
+        .category-bar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
         .cat-pill {
-            color: var(--muted); font-size: 13px; padding: 5px 12px; border-radius: 6px;
+            color: var(--muted); font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 8px;
             cursor: pointer; transition: 0.2s; background: transparent; border: 1px solid transparent;
         }
-        .cat-pill:hover, .cat-pill.active { color: #fff; background: var(--card); border-color: var(--border); }
-        main { max-width: 1360px; margin: 24px auto; padding: 0 20px; }
-        .section-heading { font-size: 20px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+        .cat-pill:hover, .cat-pill.active {
+            color: #fff; background: var(--card); border-color: var(--accent);
+        }
+
+        /* Main Layout */
+        main { max-width: 1380px; margin: 28px auto; padding: 0 20px; }
+        .section-heading { font-size: 21px; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; }
+
+        /* Interactive Wallpaper Cards */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
         .card {
-            background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-            overflow: hidden; transition: transform 0.2s, border-color 0.2s; cursor: pointer; position: relative;
+            background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            overflow: hidden; transition: all 0.3s ease; cursor: pointer; position: relative;
         }
-        .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-        .card-media { position: relative; width: 100%; height: 190px; background: #000; overflow: hidden; }
-        .card-media img, .card-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 15px var(--accent-glow);
+        }
+        .card-media { position: relative; width: 100%; height: 195px; background: #05070a; overflow: hidden; }
+        .card-media img, .card-media video {
+            width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease;
+        }
+        .card:hover .card-media img, .card:hover .card-media video { transform: scale(1.05); }
+
         .badge-type {
-            position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 6px;
-            font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+            position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 6px;
+            font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; z-index: 2;
+            backdrop-filter: blur(6px);
         }
-        .badge-live { background: #e17055; color: #fff; }
-        .badge-static { background: #0984e3; color: #fff; }
-        .card-info { padding: 14px; }
-        .card-info h3 { font-size: 15px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .card-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .badge-live { background: rgba(225, 112, 85, 0.9); color: #fff; box-shadow: 0 2px 10px rgba(225, 112, 85, 0.4); }
+        .badge-static { background: rgba(9, 132, 227, 0.9); color: #fff; }
+        .res-tag-overlay {
+            position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.75);
+            color: #00cec9; padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; z-index: 2;
+        }
+
+        .card-info { padding: 15px; }
+        .card-info h3 { font-size: 16px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 12px; }
         .download-btn {
-            display: block; width: 100%; text-align: center; background: #222736; color: #fff;
-            padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); transition: 0.2s;
+            display: block; width: 100%; text-align: center; background: #1d2333; color: #fff;
+            padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); transition: 0.25s;
         }
-        .card:hover .download-btn { background: var(--accent); color: #000; border-color: var(--accent); }
-        .detail-page { display: none; }
-        .breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-        .breadcrumb a { color: var(--accent); text-decoration: none; cursor: pointer; }
+        .card:hover .download-btn { background: linear-gradient(135deg, #00b894, #00cec9); color: #000; border-color: transparent; }
+
+        /* Dedicated Wallpaper Details Page */
+        .detail-page { display: none; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+        .breadcrumb a { color: var(--accent); text-decoration: none; cursor: pointer; font-weight: 600; }
+
         .detail-layout {
-            display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px;
-            background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+            display: grid; grid-template-columns: 1.65fr 1fr; gap: 28px;
+            background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.45);
         }
-        @media (max-width: 860px) { .detail-layout { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) { .detail-layout { grid-template-columns: 1fr; } }
+
+        /* Interactive Device Frame Switcher */
+        .preview-wrapper { display: flex; flex-direction: column; gap: 12px; }
+        .frame-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .frame-btn {
+            background: #1d2333; color: var(--muted); border: 1px solid var(--border);
+            padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+        }
+        .frame-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
         .detail-preview {
-            background: #08090d; border-radius: 12px; overflow: hidden; display: flex;
-            align-items: center; justify-content: center; border: 1px solid var(--border); max-height: 520px;
+            background: #06080c; border-radius: 14px; overflow: hidden; display: flex;
+            align-items: center; justify-content: center; border: 2px solid var(--border);
+            min-height: 360px; max-height: 520px; position: relative; transition: all 0.3s ease; margin: 0 auto; width: 100%;
         }
-        .detail-preview img, .detail-preview video { width: 100%; max-height: 520px; object-fit: contain; display: block; }
-        .detail-sidebar h1 { font-size: 24px; margin-bottom: 10px; }
+        .detail-preview.mobile-mode {
+            max-width: 280px; height: 500px; border-radius: 28px; border: 6px solid #2d3446;
+        }
+        .detail-preview img, .detail-preview video { width: 100%; height: 100%; max-height: 510px; object-fit: cover; display: block; }
+
+        .detail-sidebar h1 { font-size: 24px; margin-bottom: 10px; line-height: 1.3; }
         .detail-desc { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
         .spec-box {
-            background: #11141c; border: 1px solid var(--border); border-radius: 10px;
+            background: #0e121b; border: 1px solid var(--border); border-radius: 12px;
             padding: 14px; margin-bottom: 18px; font-size: 13px;
         }
-        .spec-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1e2230; }
+        .spec-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #1b2030; }
         .spec-row:last-child { border-bottom: none; }
-        .res-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-        .res-pill {
-            background: #11141c; border: 1px solid var(--border); color: var(--muted);
-            padding: 5px 10px; border-radius: 6px; font-size: 12px;
+
+        .action-row { display: flex; gap: 10px; margin-bottom: 14px; }
+        .secondary-btn {
+            flex: 1; padding: 10px; background: #1d2333; color: #fff; border: 1px solid var(--border);
+            border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
         }
+        .secondary-btn:hover { border-color: var(--accent); color: var(--accent); }
+
         .primary-dl-btn {
-            width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 16px; font-weight: 700;
-            background: linear-gradient(135deg, #00b894, #00cec9); color: #000; cursor: pointer; margin-bottom: 10px;
+            width: 100%; padding: 15px; border: none; border-radius: 10px; font-size: 16px; font-weight: 800;
+            background: linear-gradient(135deg, #00b894, #00cec9); color: #000; cursor: pointer;
+            box-shadow: 0 6px 20px var(--accent-glow); transition: transform 0.2s;
         }
-        .primary-dl-btn:hover { opacity: 0.92; }
-        .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-        .tag { background: #222736; color: var(--muted); padding: 4px 10px; border-radius: 14px; font-size: 12px; }
-        .related-section { margin-top: 40px; }
+        .primary-dl-btn:hover { transform: scale(1.02); }
+
+        .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+        .tag { background: #1d2333; color: var(--muted); padding: 4px 11px; border-radius: 14px; font-size: 12px; cursor: pointer; }
+        .tag:hover { color: #fff; background: var(--purple); }
+        .related-section { margin-top: 44px; }
     </style>
 </head>
 <body>
@@ -109,67 +186,5 @@
     <header>
         <a class="logo" onclick="goHome()" style="cursor:pointer;">🖼 Wallpaper <span>Haven</span></a>
         <div class="search-box">
-            <input type="text" id="search-input" placeholder="Search wallpapers, anime, 4K, cars, dark..." oninput="handleSearch(this.value)">
+            <input type="text" id="search-input" placeholder="Search 4K wallpapers, Solo Leveling, anime, cars..." oninput="handleSearch(this.value)">
         </div>
-        <div class="type-filters">
-            <button class="nav-btn active" onclick="filterByType('all', this)">All</button>
-            <button class="nav-btn" onclick="filterByType('live', this)">Live / Dynamic</button>
-            <button class="nav-btn" onclick="filterByType('static', this)">Static</button>
-        </div>
-    </header>
-
-    <div class="category-bar" id="category-bar"></div>
-
-    <main>
-        <div id="home-view">
-            <div class="section-heading">
-                <h2 id="gallery-title">Recent Wallpapers</h2>
-                <span id="wallpaper-count" style="font-size:13px; color:var(--muted);"></span>
-            </div>
-            <div class="gallery-grid" id="gallery-view"></div>
-        </div>
-
-        <div id="detail-view" class="detail-page">
-            <div class="breadcrumb">
-                <a onclick="goHome()">Home</a> / <span id="bc-category">Category</span> / <span id="bc-title">Wallpaper</span>
-            </div>
-
-            <div class="detail-layout">
-                <div class="detail-preview" id="detail-media-box"></div>
-
-                <div class="detail-sidebar">
-                    <span id="detail-badge" class="badge-type" style="position:static; display:inline-block; margin-bottom:10px;"></span>
-                    <h1 id="detail-title"></h1>
-                    <p class="detail-desc" id="detail-desc"></p>
-
-                    <div class="spec-box">
-                        <div class="spec-row"><span style="color:var(--muted);">Category</span><strong id="detail-cat"></strong></div>
-                        <div class="spec-row"><span style="color:var(--muted);">Resolution</span><strong id="detail-res"></strong></div>
-                        <div class="spec-row"><span style="color:var(--muted);">Format</span><strong id="detail-format"></strong></div>
-                        <div class="spec-row"><span style="color:var(--muted);">License</span><strong>100% Free Personal Use</strong></div>
-                    </div>
-
-                    <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">Compatible Devices & Resolutions:</div>
-                    <div class="res-pills">
-                        <span class="res-pill">3840x2160 (4K UHD)</span>
-                        <span class="res-pill">2560x1440 (2K QHD)</span>
-                        <span class="res-pill">1920x1080 (Full HD)</span>
-                        <span class="res-pill">Desktop & Mobile</span>
-                    </div>
-
-                    <button id="detail-download-btn" class="primary-dl-btn">⬇ Download Original Quality</button>
-
-                    <div class="tag-list" id="detail-tags"></div>
-                </div>
-            </div>
-
-            <div class="related-section">
-                <h3 class="section-heading">Related Wallpapers</h3>
-                <div class="gallery-grid" id="related-grid"></div>
-            </div>
-        </div>
-    </main>
-
-    <script src="script.js"></script>
-</body>
-</html>
