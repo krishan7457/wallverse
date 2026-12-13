@@ -1,18 +1,21 @@
-// 1. Cleaned up Wallpaper Database with working, cross-origin safe media urls
+// 0. Your Adsterra Direct Link (Earns money on Download clicks)
+const ADSTERRA_DIRECT_LINK = "https://asiafilm.org/4/d76161335e2a3bdc227eb2cbf531aae8";
+
+// 1. Wallpaper Database
 const wallpapers = [
     {
         id: 1,
+        title: "Shadow King Sung Jin-Woo (4K)",
+        type: "live",
+        src: "https://github.com/krishan7457/wallverse/releases/download/v1.0-wallpapers/shadow-king-sung-jin-woo.3840x2160.mp4", 
+        download: "https://github.com/krishan7457/wallverse/releases/download/v1.0-wallpapers/shadow-king-sung-jin-woo.3840x2160.mp4"
+    },
+    {
+        id: 2,
         title: "Cyberpunk Street Art",
         type: "static",
         src: "https://picsum.photos", 
         download: "https://picsum.photos"
-    },
-    {
-        id: 2,
-        title: "Abstract Particle Loop",
-        type: "live",
-        src: "https://zencdn.net", 
-        download: "https://zencdn.net"
     },
     {
         id: 3,
@@ -43,6 +46,24 @@ function switchTab(tabName) {
     }
 }
 
+// Download + Adsterra Monetization Handler
+function handleDownload(event, downloadUrl, title) {
+    event.preventDefault();
+
+    // 1. Open Adsterra Ad in a new tab
+    if (ADSTERRA_DIRECT_LINK) {
+        window.open(ADSTERRA_DIRECT_LINK, "_blank");
+    }
+
+    // 2. Start downloading the wallpaper file
+    const a = document.createElement("a");
+    a.href = downloadUrl;
+    a.download = title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+
 // Render library wallpapers dynamically
 function renderWallpapers(items) {
     if (!galleryView) return;
@@ -60,7 +81,7 @@ function renderWallpapers(items) {
             ${media}
             <div class="card-info">
                 <h3>${item.title}</h3>
-                <a href="${item.download}" target="_blank" download class="download-btn">Download Free</a>
+                <a href="${item.download}" onclick="handleDownload(event, '${item.download}', '${item.title}')" class="download-btn">Download Free</a>
             </div>
         `;
         galleryView.appendChild(card);
@@ -83,3 +104,4 @@ function filterWallpapers(type) {
 
 // Automatically start website and load content
 renderWallpapers(wallpapers);
+
