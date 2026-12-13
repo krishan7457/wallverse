@@ -1,138 +1,183 @@
-// 0. Your Adsterra Direct Link (Earns money on Download clicks)
 const ADSTERRA_DIRECT_LINK = "https://asiafilm.org";
 
-// 1. Wallpaper Database (Add description & resolution for each wallpaper!)
+const CATEGORIES = ["All", "Anime", "Minimal", "Cars", "Sci-Fi", "Nature", "Abstract", "Black/Dark", "Games", "Space"];
+
 const wallpapers = [
     {
         id: 1,
         title: "Shadow King Sung Jin-Woo (4K)",
         type: "live",
+        category: "Anime",
         resolution: "3840x2160 (4K UHD)",
-        format: "MP4 Live Loop",
-        description: "Solo Leveling Sung Jin-Woo standing with his Shadow Army in 4K Ultra HD dynamic motion.",
-        src: "https://github.com", 
+        format: "MP4 Dynamic Loop",
+        description: "Get this Solo Leveling Shadow King Sung Jin-Woo background in 3840x2160 4K resolution from the Anime category. Features dynamic shadow aura animation for PC and desktop.",
+        tags: ["Sung Jin-Woo", "Solo Leveling", "Anime", "4K", "Dark", "Live Wallpaper"],
+        src: "https://github.com",
         download: "https://github.com"
     },
     {
         id: 2,
-        title: "Cyberpunk Street Art",
+        title: "Cyberpunk Neon Night",
         type: "static",
-        resolution: "1920x1080 (Full HD)",
+        category: "Sci-Fi",
+        resolution: "3840x2160 (4K UHD)",
         format: "JPG Static Image",
-        description: "High-contrast aesthetic static wallpaper designed for desktop and mobile lock screens.",
-        src: "https://picsum.photos", 
+        description: "High-contrast aesthetic static wallpaper designed for 4K monitors, laptops, and mobile lock screens.",
+        tags: ["Cyberpunk", "Neon", "Sci-Fi", "Night", "4K"],
+        src: "https://picsum.photos",
         download: "https://picsum.photos"
     },
     {
         id: 3,
         title: "Mist Mountain Peak",
         type: "static",
-        resolution: "1920x1080 (Full HD)",
+        category: "Nature",
+        resolution: "5120x2880 (5K)",
         format: "JPG Static Image",
-        description: "Calm misty mountain landscape static wallpaper with crisp natural colors.",
+        description: "Calm misty mountain landscape static wallpaper with crisp natural colors from the Nature category.",
+        tags: ["Mountains", "Nature", "Minimal", "Mist", "5K"],
         src: "https://picsum.photos",
         download: "https://picsum.photos"
     }
 ];
 
-const galleryView = document.getElementById("gallery-view") || document.getElementById("gallery");
-const aiView = document.getElementById("ai-view");
+let activeType = "all";
+let activeCategory = "All";
 
-// 2. Create Inline Preview Box Above the Gallery (Not Full Screen)
-function createInlinePreviewBox() {
-    if (document.getElementById("inline-preview-box") || !galleryView) return;
+function renderCategories() {
+    const bar = document.getElementById("category-bar");
+    if (!bar) return;
+    bar.innerHTML = CATEGORIES.map(cat => `
+        <button class="cat-pill ${cat === activeCategory ? 'active' : ''}" onclick="filterByCategory('${cat}')">${cat}</button>
+    `).join("");
+}
 
-    const previewHTML = `
-        <div id="inline-preview-box" style="display:none; max-width:680px; margin:0 auto 30px auto; background:#161822; border:1px solid #2d3142; border-radius:14px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.4); color:#fff; font-family:sans-serif;">
-            
-            <!-- Top Bar with Close Button -->
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 16px; background:#1e2130; border-bottom:1px solid #2d3142;">
-                <span style="font-size:13px; color:#a4b0be; font-weight:bold;">NOW PREVIEWING</span>
-                <button onclick="closePreview()" style="background:#2f3542; color:#fff; border:none; padding:4px 10px; border-radius:6px; font-size:13px; cursor:pointer;">✕ Close</button>
+function createCardHTML(item) {
+    const isLive = item.type === "live" || item.type === "video";
+    const media = isLive
+        ? `<video autoplay loop muted playsinline><source src="${item.src}" type="video/mp4"></video>`
+        : `<img src="${item.src}" alt="${item.title}" loading="lazy">`;
+
+    return `
+        <div class="card" onclick="openWallpaperPage(${item.id})">
+            <div class="card-media">
+                <span class="badge-type ${isLive ? 'badge-live' : 'badge-static'}">${isLive ? 'Live / Dynamic' : 'Static'}</span>
+                ${media}
             </div>
-
-            <!-- Running Preview Area (Medium Box, Not Full Screen) -->
-            <div id="preview-media-box" style="background:#0b0c10; max-height:360px; display:flex; align-items:center; justify-content:center; overflow:hidden;"></div>
-
-            <!-- Wallpaper Information & Download Button Down Below -->
-            <div style="padding:18px 20px; text-align:left;">
-                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-                    <h2 id="preview-title" style="margin:0; font-size:20px; color:#ffffff;"></h2>
-                    <span id="preview-type-badge" style="padding:4px 12px; border-radius:20px; font-size:12px; font-weight:bold;"></span>
+            <div class="card-info">
+                <h3>${item.title}</h3>
+                <div class="card-meta">
+                    <span>${item.category}</span>
+                    <span>${item.resolution.split(" ")[0]}</span>
                 </div>
-
-                <!-- Extra Details (Resolution & Format) -->
-                <div id="preview-specs" style="font-size:13px; color:#00cec9; margin-bottom:10px; font-weight:500;"></div>
-
-                <!-- Description About Wallpaper -->
-                <p id="preview-desc" style="margin:0 0 16px 0; font-size:14px; color:#ced6e0; line-height:1.5;"></p>
-
-                <!-- Final Download Button -->
-                <button id="final-download-btn" style="background:linear-gradient(135deg, #00b894, #00cec9); color:#000; border:none; padding:12px 24px; border-radius:8px; font-size:15px; font-weight:bold; cursor:pointer; width:100%;">
-                    ⬇ Download Wallpaper Free
-                </button>
+                <div class="download-btn">Preview & Download</div>
             </div>
         </div>
     `;
-
-    galleryView.insertAdjacentHTML("beforebegin", previewHTML);
 }
 
-// 3. Open Inline Preview & Show Details Below
-function openPreview(id) {
-    createInlinePreviewBox();
+function renderGallery() {
+    const gallery = document.getElementById("gallery-view");
+    const countLabel = document.getElementById("wallpaper-count");
+    if (!gallery) return;
+
+    const filtered = wallpapers.filter(item => {
+        const matchType = activeType === "all" || item.type === activeType;
+        const matchCat = activeCategory === "All" || item.category.toLowerCase() === activeCategory.toLowerCase();
+        return matchType && matchCat;
+    });
+
+    countLabel.textContent = `${filtered.length} wallpaper${filtered.length === 1 ? '' : 's'}`;
+    gallery.innerHTML = filtered.length
+        ? filtered.map(createCardHTML).join("")
+        : `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:40px;">No wallpapers found in this section yet.</p>`;
+}
+
+function openWallpaperPage(id, pushState = true) {
     const item = wallpapers.find(w => w.id === id);
     if (!item) return;
 
-    const previewBox = document.getElementById("inline-preview-box");
-    const mediaBox = document.getElementById("preview-media-box");
-    const badge = document.getElementById("preview-type-badge");
-    const title = document.getElementById("preview-title");
-    const specs = document.getElementById("preview-specs");
-    const desc = document.getElementById("preview-desc");
-    const downloadBtn = document.getElementById("final-download-btn");
-
-    // Set Type Badge & Running Preview
-    if (item.type === "live" || item.type === "video") {
-        badge.textContent = "DYNAMIC / LIVE";
-        badge.style.background = "#e17055";
-        badge.style.color = "#fff";
-        mediaBox.innerHTML = `<video src="${item.src}" autoplay loop muted playsinline style="width:100%; max-height:360px; object-fit:contain; display:block;"></video>`;
-    } else {
-        badge.textContent = "STATIC";
-        badge.style.background = "#0984e3";
-        badge.style.color = "#fff";
-        mediaBox.innerHTML = `<img src="${item.src}" alt="${item.title}" style="width:100%; max-height:360px; object-fit:contain; display:block;">`;
+    if (pushState) {
+        window.history.pushState({ wallpaperId: id }, "", `?id=${id}`);
     }
 
-    // Fill Information Below Preview
-    title.textContent = item.title;
-    specs.textContent = `Resolution: ${item.resolution || "HD"}  •  Format: ${item.format || item.type.toUpperCase()}`;
-    desc.textContent = item.description || "Free high-quality wallpaper for desktop and mobile.";
+    document.getElementById("home-view").style.display = "none";
+    const detailView = document.getElementById("detail-view");
+    detailView.style.display = "block";
 
-    // Wire Adsterra + Download Button
-    downloadBtn.onclick = function() {
-        triggerDownloadWithAd(item.download, item.title);
-    };
+    document.getElementById("bc-category").textContent = item.category;
+    document.getElementById("bc-title").textContent = item.title;
+    document.getElementById("detail-title").textContent = item.title;
+    document.getElementById("detail-desc").textContent = item.description;
+    document.getElementById("detail-cat").textContent = item.category;
+    document.getElementById("detail-res").textContent = item.resolution;
+    document.getElementById("detail-format").textContent = item.format;
 
-    previewBox.style.display = "block";
-    previewBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    const isLive = item.type === "live" || item.type === "video";
+    const badge = document.getElementById("detail-badge");
+    badge.textContent = isLive ? "DYNAMIC / LIVE WALLPAPER" : "STATIC WALLPAPER";
+    badge.className = `badge-type ${isLive ? 'badge-live' : 'badge-static'}`;
+
+    const mediaBox = document.getElementById("detail-media-box");
+    mediaBox.innerHTML = isLive
+        ? `<video src="${item.src}" autoplay loop muted playsinline controls></video>`
+        : `<img src="${item.src}" alt="${item.title}">`;
+
+    const tagsBox = document.getElementById("detail-tags");
+    tagsBox.innerHTML = (item.tags || []).map(t => `<span class="tag">#${t}</span>`).join("");
+
+    document.getElementById("detail-download-btn").onclick = () => triggerDownloadWithAd(item.download, item.title);
+
+    const related = wallpapers.filter(w => w.id !== item.id).slice(0, 4);
+    document.getElementById("related-grid").innerHTML = related.map(createCardHTML).join("");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function closePreview() {
-    const previewBox = document.getElementById("inline-preview-box");
-    if (previewBox) {
-        previewBox.style.display = "none";
-        document.getElementById("preview-media-box").innerHTML = "";
+function goHome(pushState = true) {
+    if (pushState) {
+        window.history.pushState({}, "", window.location.pathname);
     }
+    document.getElementById("detail-view").style.display = "none";
+    document.getElementById("detail-media-box").innerHTML = "";
+    document.getElementById("home-view").style.display = "block";
+    renderGallery();
 }
 
-// 4. Download + Adsterra Monetization Handler
+function filterByType(type, btnElement) {
+    activeType = type;
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    if (btnElement) btnElement.classList.add("active");
+    goHome();
+}
+
+function filterByCategory(category) {
+    activeCategory = category;
+    document.getElementById("gallery-title").textContent = category === "All" ? "Recent Wallpapers" : `${category} Wallpapers`;
+    renderCategories();
+    goHome();
+}
+
+function handleSearch(query) {
+    const q = query.toLowerCase().trim();
+    if (document.getElementById("detail-view").style.display === "block") {
+        goHome();
+    }
+    const gallery = document.getElementById("gallery-view");
+    const results = wallpapers.filter(w =>
+        w.title.toLowerCase().includes(q) ||
+        w.category.toLowerCase().includes(q) ||
+        (w.tags && w.tags.some(t => t.toLowerCase().includes(q)))
+    );
+    document.getElementById("gallery-title").textContent = q ? `Search results for "${query}"` : "Recent Wallpapers";
+    document.getElementById("wallpaper-count").textContent = `${results.length} found`;
+    gallery.innerHTML = results.map(createCardHTML).join("");
+}
+
 function triggerDownloadWithAd(downloadUrl, title) {
     if (ADSTERRA_DIRECT_LINK) {
         window.open(ADSTERRA_DIRECT_LINK, "_blank");
     }
-
     const a = document.createElement("a");
     a.href = downloadUrl;
     a.download = title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -141,63 +186,17 @@ function triggerDownloadWithAd(downloadUrl, title) {
     document.body.removeChild(a);
 }
 
-// Tab Switcher Logic
-function switchTab(tabName) {
-    const buttons = document.querySelectorAll(".nav-btn");
-    if(window.event) {
-        buttons.forEach(btn => btn.classList.remove("active"));
-        window.event.target.classList.add("active");
-    }
+window.addEventListener("popstate", () => {
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get("id"));
+    if (id) openWallpaperPage(id, false);
+    else goHome(false);
+});
 
-    if (tabName === 'gallery' && galleryView) {
-        galleryView.classList.remove("hidden");
-        if(aiView) aiView.classList.add("hidden");
-    } else if (tabName === 'ai' && aiView) {
-        if(galleryView) galleryView.classList.add("hidden");
-        aiView.classList.remove("hidden");
-    }
+renderCategories();
+const initialId = parseInt(new URLSearchParams(window.location.search).get("id"));
+if (initialId) {
+    openWallpaperPage(initialId, false);
+} else {
+    renderGallery();
 }
-
-// Render library wallpapers dynamically
-function renderWallpapers(items) {
-    if (!galleryView) return;
-    galleryView.innerHTML = "";
-    
-    items.forEach(item => {
-        const card = document.createElement("div");
-        card.classList.add("card");
-        card.style.cursor = "pointer";
-        card.onclick = () => openPreview(item.id);
-        
-        let media = item.type === "static" 
-            ? `<img src="${item.src}" alt="${item.title}" loading="lazy">` 
-            : `<video autoplay loop muted playsinline><source src="${item.src}" type="video/mp4"></video>`;
-            
-        card.innerHTML = `
-            ${media}
-            <div class="card-info">
-                <h3>${item.title}</h3>
-                <button class="download-btn" style="border:none; cursor:pointer; width:100%;">View & Download</button>
-            </div>
-        `;
-        galleryView.appendChild(card);
-    });
-}
-
-function filterWallpapers(type) {
-    closePreview();
-    if(window.event) {
-        const buttons = document.querySelectorAll(".nav-btn");
-        buttons.forEach(btn => btn.classList.remove("active"));
-        window.event.target.classList.add("active");
-    }
-
-    if (type === "all") {
-        renderWallpapers(wallpapers);
-    } else {
-        renderWallpapers(wallpapers.filter(i => i.type === type));
-    }
-}
-
-// Automatically start website and load content
-renderWallpapers(wallpapers);
