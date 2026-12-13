@@ -3,28 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Live & Static Wallpapers</title>
-    <!-- This links your HTML structure to your styling sheet -->
-    <link rel="stylesheet" href="style.css">
+    <title>Wallpaper Haven - 4K Live & Static Wallpapers</title>
+    <style>
+        :root {
+            --bg: #0f1117;
+            --card: #181b24;
+            --header: #141720;
+            --accent: #00cec9;
+            --text: #f1f2f6;
+            --muted: #a4b0be;
+            --border: #262a36;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.5; }
+        header {
+            background: var(--header); border-bottom: 1px solid var(--border); padding: 14px 24px;
+            position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap;
+            align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .logo { font-size: 22px; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo span { color: var(--accent); }
+        .search-box { flex: 1; max-width: 420px; display: flex; }
+        .search-box input {
+            width: 100%; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
+            background: #0b0d12; color: #fff; font-size: 14px; outline: none;
+        }
+        .search-box input:focus { border-color: var(--accent); }
+        .type-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-btn {
+            background: var(--card); color: var(--muted); border: 1px solid var(--border);
+            padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+        }
+        .nav-btn.active, .nav-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+        .category-bar {
+            background: #12151e; border-bottom: 1px solid var(--border);
+            padding: 10px 24px; display: flex; gap: 10px; overflow-x: auto; white-space: nowrap;
+        }
+        .cat-pill {
+            color: var(--muted); font-size: 13px; padding: 5px 12px; border-radius: 6px;
+            cursor: pointer; transition: 0.2s; background: transparent; border: 1px solid transparent;
+        }
+        .cat-pill:hover, .cat-pill.active { color: #fff; background: var(--card); border-color: var(--border); }
+        main { max-width: 1360px; margin: 24px auto; padding: 0 20px; }
+        .section-heading { font-size: 20px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            overflow: hidden; transition: transform 0.2s, border-color 0.2s; cursor: pointer; position: relative;
+        }
+        .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .card-media { position: relative; width: 100%; height: 190px; background: #000; overflow: hidden; }
+        .card-media img, .card-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .badge-type {
+            position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 6px;
+            font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .badge-live { background: #e17055; color: #fff; }
+        .badge-static { background: #0984e3; color: #fff; }
+        .card-info { padding: 14px; }
+        .card-info h3 { font-size: 15px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .download-btn {
+            display: block; width: 100%; text-align: center; background: #222736; color: #fff;
+            padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); transition: 0.2s;
+        }
+        .card:hover .download-btn { background: var(--accent); color: #000; border-color: var(--accent); }
+        .detail-page { display: none; }
+        .breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+        .breadcrumb a { color: var(--accent); text-decoration: none; cursor: pointer; }
+        .detail-layout {
+            display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px;
+            background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+        }
+        @media (max-width: 860px) { .detail-layout { grid-template-columns: 1fr; } }
+        .detail-preview {
+            background: #08090d; border-radius: 12px; overflow: hidden; display: flex;
+            align-items: center; justify-content: center; border: 1px solid var(--border); max-height: 520px;
+        }
+        .detail-preview img, .detail-preview video { width: 100%; max-height: 520px; object-fit: contain; display: block; }
+        .detail-sidebar h1 { font-size: 24px; margin-bottom: 10px; }
+        .detail-desc { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+        .spec-box {
+            background: #11141c; border: 1px solid var(--border); border-radius: 10px;
+            padding: 14px; margin-bottom: 18px; font-size: 13px;
+        }
+        .spec-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1e2230; }
+        .spec-row:last-child { border-bottom: none; }
+        .res-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .res-pill {
+            background: #11141c; border: 1px solid var(--border); color: var(--muted);
+            padding: 5px 10px; border-radius: 6px; font-size: 12px;
+        }
+        .primary-dl-btn {
+            width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 16px; font-weight: 700;
+            background: linear-gradient(135deg, #00b894, #00cec9); color: #000; cursor: pointer; margin-bottom: 10px;
+        }
+        .primary-dl-btn:hover { opacity: 0.92; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+        .tag { background: #222736; color: var(--muted); padding: 4px 10px; border-radius: 14px; font-size: 12px; }
+        .related-section { margin-top: 40px; }
+    </style>
 </head>
 <body>
 
     <header>
-        <h1>🖼️ Wallpaper Haven</h1>
-        <p>Download premium static and live wallpapers 100% free.</p>
-        
-        <!-- Filter Buttons: Clicking these tells JavaScript what to display -->
-        <nav>
-            <button class="nav-btn active" onclick="filterWallpapers('all')">All</button>
-            <button class="nav-btn" onclick="filterWallpapers('static')">Static</button>
-            <button class="nav-btn" onclick="filterWallpapers('live')">Live Video</button>
-        </nav>
+        <a class="logo" onclick="goHome()" style="cursor:pointer;">🖼 Wallpaper <span>Haven</span></a>
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search wallpapers, anime, 4K, cars, dark..." oninput="handleSearch(this.value)">
+        </div>
+        <div class="type-filters">
+            <button class="nav-btn active" onclick="filterByType('all', this)">All</button>
+            <button class="nav-btn" onclick="filterByType('live', this)">Live / Dynamic</button>
+            <button class="nav-btn" onclick="filterByType('static', this)">Static</button>
+        </div>
     </header>
 
-    <!-- JavaScript will dynamically inject the wallpapers right inside this main tag -->
-    <main class="gallery" id="gallery"></main>
+    <div class="category-bar" id="category-bar"></div>
 
-    <!-- This links your logic file -->
+    <main>
+        <div id="home-view">
+            <div class="section-heading">
+                <h2 id="gallery-title">Recent Wallpapers</h2>
+                <span id="wallpaper-count" style="font-size:13px; color:var(--muted);"></span>
+            </div>
+            <div class="gallery-grid" id="gallery-view"></div>
+        </div>
+
+        <div id="detail-view" class="detail-page">
+            <div class="breadcrumb">
+                <a onclick="goHome()">Home</a> / <span id="bc-category">Category</span> / <span id="bc-title">Wallpaper</span>
+            </div>
+
+            <div class="detail-layout">
+                <div class="detail-preview" id="detail-media-box"></div>
+
+                <div class="detail-sidebar">
+                    <span id="detail-badge" class="badge-type" style="position:static; display:inline-block; margin-bottom:10px;"></span>
+                    <h1 id="detail-title"></h1>
+                    <p class="detail-desc" id="detail-desc"></p>
+
+                    <div class="spec-box">
+                        <div class="spec-row"><span style="color:var(--muted);">Category</span><strong id="detail-cat"></strong></div>
+                        <div class="spec-row"><span style="color:var(--muted);">Resolution</span><strong id="detail-res"></strong></div>
+                        <div class="spec-row"><span style="color:var(--muted);">Format</span><strong id="detail-format"></strong></div>
+                        <div class="spec-row"><span style="color:var(--muted);">License</span><strong>100% Free Personal Use</strong></div>
+                    </div>
+
+                    <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">Compatible Devices & Resolutions:</div>
+                    <div class="res-pills">
+                        <span class="res-pill">3840x2160 (4K UHD)</span>
+                        <span class="res-pill">2560x1440 (2K QHD)</span>
+                        <span class="res-pill">1920x1080 (Full HD)</span>
+                        <span class="res-pill">Desktop & Mobile</span>
+                    </div>
+
+                    <button id="detail-download-btn" class="primary-dl-btn">⬇ Download Original Quality</button>
+
+                    <div class="tag-list" id="detail-tags"></div>
+                </div>
+            </div>
+
+            <div class="related-section">
+                <h3 class="section-heading">Related Wallpapers</h3>
+                <div class="gallery-grid" id="related-grid"></div>
+            </div>
+        </div>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>
