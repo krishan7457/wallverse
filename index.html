@@ -3,190 +3,190 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wallpaper Haven - 4K Live & Static Wallpapers</title>
+    <title>Wallpaper Haven - 4K Wallpapers</title>
     <style>
-        :root {
-            --bg: #090b10;
-            --card: #131722;
-            --header: rgba(19, 23, 34, 0.9);
-            --accent: #00cec9;
-            --accent-glow: rgba(0, 206, 201, 0.35);
-            --purple: #6c5ce7;
-            --text: #f5f6fa;
-            --muted: #9aa5b4;
-            --border: #23293a;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
-        body { background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; }
-
-        header {
-            background: var(--header);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            padding: 14px 24px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-        }
-        .logo {
-            font-size: 22px; font-weight: 800; color: #fff; text-decoration: none;
-            display: flex; align-items: center; gap: 8px; cursor: pointer;
-        }
-        .logo span {
-            background: linear-gradient(90deg, #00cec9, #6c5ce7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .search-box { flex: 1; max-width: 440px; }
-        .search-box input {
-            width: 100%; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
-            background: #0c0f17; color: #fff; font-size: 14px; outline: none; transition: 0.25s;
-        }
-        .search-box input:focus { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
-
-        .type-filters { display: flex; gap: 8px; flex-wrap: wrap; }
-        .nav-btn {
-            background: var(--card); color: var(--muted); border: 1px solid var(--border);
-            padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.25s;
-        }
-        .nav-btn.active, .nav-btn:hover {
-            background: linear-gradient(135deg, #00cec9, #0984e3); color: #000; border-color: transparent;
-        }
-
-        .category-bar {
-            background: #0d1018; border-bottom: 1px solid var(--border);
-            padding: 12px 24px; display: flex; gap: 10px; overflow-x: auto; white-space: nowrap;
-        }
-        .cat-pill {
-            color: var(--muted); font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 8px;
-            cursor: pointer; transition: 0.2s; background: transparent; border: 1px solid transparent;
-        }
-        .cat-pill:hover, .cat-pill.active { color: #fff; background: var(--card); border-color: var(--accent); }
-
-        main { max-width: 1380px; margin: 28px auto; padding: 0 20px; }
-        .section-heading { font-size: 21px; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; }
-
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
-        .card {
-            background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-            overflow: hidden; transition: all 0.3s ease; cursor: pointer; position: relative;
-        }
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 15px var(--accent-glow);
-        }
-        .card-media { position: relative; width: 100%; height: 195px; background: #05070a; overflow: hidden; }
-        .card-media img, .card-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-        .badge-type {
-            position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 6px;
-            font-size: 11px; font-weight: 800; text-transform: uppercase; z-index: 2;
-        }
-        .badge-live { background: #e17055; color: #fff; }
-        .badge-static { background: #0984e3; color: #fff; }
-        .res-tag-overlay {
-            position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.8);
-            color: #00cec9; padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; z-index: 2;
-        }
-
-        .card-info { padding: 15px; }
-        .card-info h3 { font-size: 16px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .card-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 12px; }
-        .download-btn {
-            display: block; width: 100%; text-align: center; background: #1d2333; color: #fff;
-            padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 700; border: 1px solid var(--border);
-        }
-        .card:hover .download-btn { background: linear-gradient(135deg, #00b894, #00cec9); color: #000; border-color: transparent; }
-
-        /* Dedicated Wallpaper Details Page */
-        .detail-page { display: none; }
-        .breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-        .breadcrumb a { color: var(--accent); text-decoration: none; cursor: pointer; font-weight: 600; }
-
-        .detail-layout {
-            display: grid; grid-template-columns: 1.65fr 1fr; gap: 28px;
-            background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px;
-        }
-        @media (max-width: 900px) { .detail-layout { grid-template-columns: 1fr; } }
-
-        .preview-wrapper { display: flex; flex-direction: column; gap: 12px; }
-        .frame-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-        .frame-btn {
-            background: #1d2333; color: var(--muted); border: 1px solid var(--border);
-            padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
-        }
-        .frame-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
-
-        .detail-preview {
-            background: #06080c; border-radius: 14px; overflow: hidden; display: flex;
-            align-items: center; justify-content: center; border: 2px solid var(--border);
-            min-height: 360px; max-height: 520px; width: 100%; margin: 0 auto;
-        }
-        .detail-preview.mobile-mode { max-width: 280px; height: 500px; border-radius: 28px; border: 6px solid #2d3446; }
-        .detail-preview img, .detail-preview video { width: 100%; height: 100%; max-height: 510px; object-fit: cover; display: block; }
-
-        .detail-sidebar h1 { font-size: 24px; margin-bottom: 10px; }
-        .detail-desc { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
-        .spec-box { background: #0e121b; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 18px; font-size: 13px; }
-        .spec-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #1b2030; }
-        .spec-row:last-child { border-bottom: none; }
-
-        .action-row { display: flex; gap: 10px; margin-bottom: 14px; }
-        .secondary-btn {
-            flex: 1; padding: 10px; background: #1d2333; color: #fff; border: 1px solid var(--border);
-            border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
-        }
-        .secondary-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-        .primary-dl-btn {
-            width: 100%; padding: 15px; border: none; border-radius: 10px; font-size: 16px; font-weight: 800;
-            background: linear-gradient(135deg, #00b894, #00cec9); color: #000; cursor: pointer;
-        }
-        .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-        .tag { background: #1d2333; color: var(--muted); padding: 4px 11px; border-radius: 14px; font-size: 12px; cursor: pointer; }
-        .tag:hover { color: #fff; background: var(--purple); }
-        .related-section { margin-top: 44px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background: #0b0d13; color: #ffffff; }
+        header { background: #141824; padding: 15px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #252b3d; position: sticky; top: 0; z-index: 10; }
+        .logo { font-size: 22px; font-weight: bold; color: #00cec9; cursor: pointer; }
+        input { padding: 9px 14px; border-radius: 8px; border: 1px solid #2d354d; background: #0b0d13; color: #fff; width: 260px; }
+        .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        button { background: #1e2436; color: #fff; border: 1px solid #2d354d; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        button.active, button:hover { background: #00cec9; color: #000; border-color: #00cec9; }
+        .cats { background: #10131c; padding: 10px 20px; display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid #252b3d; }
+        main { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 15px; }
+        .card { background: #141824; border: 1px solid #252b3d; border-radius: 12px; overflow: hidden; cursor: pointer; transition: 0.2s; }
+        .card:hover { transform: translateY(-4px); border-color: #00cec9; }
+        .card video, .card img { width: 100%; height: 180px; object-fit: cover; display: block; background: #000; }
+        .card-body { padding: 12px; }
+        .tag { font-size: 11px; background: #e17055; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+        .tag.static { background: #0984e3; }
+        .detail-box { display: none; background: #141824; border: 1px solid #252b3d; border-radius: 14px; padding: 20px; }
+        .detail-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; margin-top: 15px; }
+        @media (max-width: 768px) { .detail-grid { grid-template-columns: 1fr; } }
+        .detail-media video, .detail-media img { width: 100%; max-height: 450px; object-fit: contain; background: #000; border-radius: 10px; }
+        .dl-btn { width: 100%; padding: 14px; background: #00cec9; color: #000; font-size: 16px; border: none; border-radius: 8px; margin-top: 15px; cursor: pointer; }
+        .info-row { padding: 8px 0; border-bottom: 1px solid #252b3d; font-size: 14px; color: #ccc; }
     </style>
 </head>
 <body>
 
-    <header>
-        <a class="logo" onclick="goHome()">🖼 Wallpaper <span>Haven</span></a>
-        <div class="search-box">
-            <input type="text" id="search-input" placeholder="Search 4K wallpapers, Solo Leveling, anime, cars..." oninput="handleSearch(this.value)">
-        </div>
-        <div class="type-filters">
-            <button class="nav-btn active" onclick="filterByType('all', this)">All</button>
-            <button class="nav-btn" onclick="filterByType('live', this)">⚡ Live / Dynamic</button>
-            <button class="nav-btn" onclick="filterByType('static', this)">🖼 Static</button>
-        </div>
-    </header>
+<header>
+    <div class="logo" onclick="showHome()">🖼 Wallpaper Haven</div>
+    <input type="text" id="search" placeholder="Search wallpapers..." oninput="render()">
+    <div class="filters">
+        <button class="type-btn active" onclick="setType('all', this)">All</button>
+        <button class="type-btn" onclick="setType('live', this)">Live</button>
+        <button class="type-btn" onclick="setType('static', this)">Static</button>
+    </div>
+</header>
 
-    <div class="category-bar" id="category-bar"></div>
+<div class="cats" id="cat-bar"></div>
 
-    <main>
-        <div id="home-view">
-            <div class="section-heading">
-                <h2 id="gallery-title">Recent Wallpapers</h2>
-                <span id="wallpaper-count" style="font-size:13px; color:var(--muted);"></span>
+<main>
+    <div id="home-section">
+        <h2 id="heading">All Wallpapers</h2>
+        <div class="grid" id="grid"></div>
+    </div>
+
+    <div id="detail-section" class="detail-box">
+        <button onclick="showHome()">← Back to Gallery</button>
+        <div class="detail-grid">
+            <div class="detail-media" id="d-media"></div>
+            <div>
+                <span id="d-badge" class="tag"></span>
+                <h1 id="d-title" style="margin: 10px 0;"></h1>
+                <p id="d-desc" style="color: #aaa; font-size: 14px; margin-bottom: 15px;"></p>
+                <div class="info-row">Category: <strong id="d-cat"></strong></div>
+                <div class="info-row">Resolution: <strong id="d-res"></strong></div>
+                <div class="info-row">Format: <strong id="d-fmt"></strong></div>
+                <button class="dl-btn" id="d-btn">⬇ Download Free (4K)</button>
             </div>
-            <div class="gallery-grid" id="gallery-view"></div>
         </div>
+    </div>
+</main>
 
-        <div id="detail-view" class="detail-page">
-            <div class="breadcrumb">
-                <a onclick="goHome()">← Back to All Wallpapers</a> / <span id="bc-category">Category</span> / <span id="bc-title">Wallpaper</span>
+<script>
+const AD_LINK = "https://asiafilm.org";
+
+const CATEGORIES = ["All", "Anime", "Sci-Fi", "Nature", "Cars", "Minimal", "Dark"];
+
+const WALLPAPERS = [
+    {
+        id: 1,
+        title: "Shadow King Sung Jin-Woo (4K)",
+        type: "live",
+        category: "Anime",
+        res: "3840x2160 (4K)",
+        fmt: "MP4 Live Video",
+        desc: "Solo Leveling Sung Jin-Woo 4K dynamic live wallpaper for PC and mobile.",
+        url: "https://github.com"
+    },
+    {
+        id: 2,
+        title: "Cyberpunk Neon Night",
+        type: "static",
+        category: "Sci-Fi",
+        res: "3840x2160 (4K)",
+        fmt: "JPG Image",
+        desc: "High-contrast aesthetic static wallpaper for desktop and phone.",
+        url: "https://picsum.photos"
+    },
+    {
+        id: 3,
+        title: "Mist Mountain Peak",
+        type: "static",
+        category: "Nature",
+        res: "3840x2160 (4K)",
+        fmt: "JPG Image",
+        desc: "Calm misty mountain landscape static wallpaper.",
+        url: "https://picsum.photos"
+    }
+];
+
+let currentType = "all";
+let currentCat = "All";
+
+document.getElementById("cat-bar").innerHTML = CATEGORIES.map(c =>
+    `<button class="cat-btn ${c === 'All' ? 'active' : ''}" onclick="setCat('${c}', this)">${c}</button>`
+).join("");
+
+function setType(t, btn) {
+    currentType = t;
+    document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    showHome();
+}
+
+function setCat(c, btn) {
+    currentCat = c;
+    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("heading").innerText = c + " Wallpapers";
+    showHome();
+}
+
+function render() {
+    const q = document.getElementById("search").value.toLowerCase();
+    const list = WALLPAPERS.filter(w =>
+        (currentType === "all" || w.type === currentType) &&
+        (currentCat === "All" || w.category === currentCat) &&
+        (w.title.toLowerCase().includes(q) || w.category.toLowerCase().includes(q))
+    );
+
+    document.getElementById("grid").innerHTML = list.map(w => `
+        <div class="card" onclick="openDetail(${w.id})">
+            ${w.type === 'live'
+                ? `<video src="${w.url}" autoplay loop muted playsinline></video>`
+                : `<img src="${w.url}" alt="${w.title}">`}
+            <div class="card-body">
+                <span class="tag ${w.type === 'static' ? 'static' : ''}">${w.type.toUpperCase()}</span>
+                <h3 style="margin-top:8px; font-size:16px;">${w.title}</h3>
+                <p style="color:#aaa; font-size:12px; margin-top:4px;">${w.category} • ${w.res}</p>
             </div>
+        </div>
+    `).join("");
+}
 
-            <div class="detail-layout">
-                <div class="preview-wrapper">
-                    <div class="frame-controls">
-                        <span style="font-size:12px; color:var(--muted); font-weight:600;">LIVE INTERACTIVE PREVIEW</span>
-                        <div style="display:flex; gap:6px;">
+function openDetail(id) {
+    const w = WALLPAPERS.find(item => item.id === id);
+    if (!w) return;
+    document.getElementById("home-section").style.display = "none";
+    document.getElementById("detail-section").style.display = "block";
+
+    document.getElementById("d-media").innerHTML = w.type === "live"
+        ? `<video src="${w.url}" autoplay loop muted playsinline controls></video>`
+        : `<img src="${w.url}" alt="${w.title}">`;
+
+    const badge = document.getElementById("d-badge");
+    badge.innerText = w.type.toUpperCase() + " WALLPAPER";
+    badge.className = "tag " + (w.type === "static" ? "static" : "");
+
+    document.getElementById("d-title").innerText = w.title;
+    document.getElementById("d-desc").innerText = w.desc;
+    document.getElementById("d-cat").innerText = w.category;
+    document.getElementById("d-res").innerText = w.res;
+    document.getElementById("d-fmt").innerText = w.fmt;
+
+    document.getElementById("d-btn").onclick = () => {
+        window.open(AD_LINK, "_blank");
+        const a = document.createElement("a");
+        a.href = w.url;
+        a.download = w.title;
+        a.click();
+    };
+    window.scrollTo(0, 0);
+}
+
+function showHome() {
+    document.getElementById("detail-section").style.display = "none";
+    document.getElementById("d-media").innerHTML = "";
+    document.getElementById("home-section").style.display = "block";
+    render();
+}
+
+render();
+</script>
+</body>
+</html>
